@@ -1,1 +1,8 @@
 go-gitutil has no test/ module; its one test, diff_parser_test.go, sits beside the code, which ED-1650 says to move. Brainstorm E-2548 chose to dogfood go-fsfix repo fixtures (E-2568) in go-gitutil's tests; the build-order friction while both change is a go.work tooling concern tracked in gomion E-2561 and endless E-1192, not an architecture one.
+
+Merged from E-2702 (Mike, 2026-11-29, under ED-1550: one cause, one task). Mike: go-gitutil having no example modules is a flaw in the repo; examples need minimal tests so a user trying them does not get a bad experience. The example tests need the same real-git repository fixtures as the test module, so both are one task. Mike's answers for the examples:
+- One example module per area: inspect, stage and commit, diff (including FileChanges.ToDiffContent into go-diffutils), and worktrees.
+- Read-only examples act on a path argument (default: the current directory); examples that change things create a temporary repository. Each example's test builds a fixed fixture repository, points the example at it, and asserts its printed output with a testable Example function.
+- Each example's main() finds git with go-binaries under a version constraint (the functionality go-binaries E-2633 builds) and runs go-gitutil in Strict mode with that GitPath, so output does not depend on the machine's git setup.
+- Each example's go.mod requires go-gitutil and replaces it with ../.. so CI tests the commit's code.
+Also add a justfile equivalent to the other go-pkgs repos' (go-diffutils' is the closest layout: root plus test module), and regenerate the workflows with gomion repo setup so the Test workflow gains its examples job.
