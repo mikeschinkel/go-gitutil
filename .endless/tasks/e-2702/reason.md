@@ -1,0 +1,1 @@
+Merged into E-2602 under ED-1550: the example tests need the same real-git fixture repositories as E-2602's test module, so one task covers both. Mike's answers for the examples are in E-2602's context.
