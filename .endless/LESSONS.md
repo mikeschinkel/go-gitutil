@@ -112,3 +112,7 @@ While naming go-diffutils' condensed-diff type (from go-gitutil E-2529 planning)
 ### [2026-12-01] Re-approving changed plan items needs --include-plan-items
 On E-2529 I changed three approved plan items (marked them post-land) and the gate told Mike to run `endless task approve E-2529`; that was refused and he had to add --include-plan-items. When handing Mike a re-approval after editing plan items on an underway task, give him `endless task approve E-<id> --include-plan-items`, not the bare command the gate prints.
 - **Project**: go-gitutil
+
+### [2026-12-01] File a task with many open design questions as a brainstorm
+E-2616 (go-binaries version-constrained lookup) was filed as a todo while its context listed ideas 'not yet decided'; /needs-plan surfaced nine open design questions on an empty repo, and Mike said it should have been a brainstorm. Converting it meant splitting off an implementation todo (E-2633) and moving E-2568's blocker onto it. When filing work whose design is still open, file the brainstorm and a blocked implementation todo up front.
+- **Project**: go-gitutil
