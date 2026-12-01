@@ -108,3 +108,7 @@ While planning go-gitutil E-2529 I proposed filing one task to move the condense
 ### [2026-11-15] Don't narrate Mike's reasoning
 While naming go-diffutils' condensed-diff type (from go-gitutil E-2529 planning), I wrote that Mike had been 'reaching for' a stats type when he suggested DiffStats. He corrected me: he chose the name from his understanding of the code at the time. Describe a suggestion by what it says and what the code holds, not by guessing what he was after.
 - **Project**: go-gitutil
+
+### [2026-12-01] Re-approving changed plan items needs --include-plan-items
+On E-2529 I changed three approved plan items (marked them post-land) and the gate told Mike to run `endless task approve E-2529`; that was refused and he had to add --include-plan-items. When handing Mike a re-approval after editing plan items on an underway task, give him `endless task approve E-<id> --include-plan-items`, not the bare command the gate prints.
+- **Project**: go-gitutil
